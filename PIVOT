@@ -1,0 +1,50 @@
+def calculate_pivot(high, low, close):
+
+    pivot = (high + low + close) / 3
+
+    r1 = (2 * pivot) - low
+    s1 = (2 * pivot) - high
+
+    r2 = pivot + (high - low)
+    s2 = pivot - (high - low)
+
+    r3 = high + 2 * (pivot - low)
+    s3 = low - 2 * (high - pivot)
+
+    print(f"Pivot : {pivot:.2f}")
+
+    print("\n--- Resistance Levels ---")
+    print(f"R1 : {r1:.2f}")
+    print(f"R2 : {r2:.2f}")
+    print(f"R3 : {r3:.2f}")
+
+    print("\n--- Support Levels ---")
+    print(f"S1 : {s1:.2f}")
+    print(f"S2 : {s2:.2f}")
+    print(f"S3 : {s3:.2f}")
+
+
+# Weekly Data
+print("===== WEEKLY DATA =====")
+
+highw = float(input("Enter Week High price: "))
+loww = float(input("Enter Week Low price: "))
+closew = float(input("Enter Week Close price: "))
+
+print("\n===== WEEKLY PIVOTS =====")
+
+calculate_pivot(highw, loww, closew)
+
+
+# Monthly Data
+print("\n===========================\n")
+
+print("===== MONTHLY DATA =====")
+
+highm = float(input("Enter Month High price: "))
+lowm = float(input("Enter Month Low price: "))
+closem = float(input("Enter Month Close price: "))
+
+print("\n===== MONTHLY PIVOTS =====")
+
+calculate_pivot(highm, lowm, closem)
